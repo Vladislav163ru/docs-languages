@@ -1,0 +1,41 @@
+name: docs-lint
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Проверка Markdown файлов в src/md
+      - name: Run markdownlint
+        run: npx -y markdownlint-cli2 "src/md/*.md"
+
+      - name: Run remark
+        run: npx -y remark src/md/*.md --use remark-preset-lint-recommended
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install RST linters
+        run: pip install rstcheck doc8
+
+      # Проверка RST файлов в src/rst
+      - name: Run rstcheck
+        run: rstcheck src/rst/*.rst
+
+      - name: Run doc8
+        run: doc8 src/rst/
