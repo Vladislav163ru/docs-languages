@@ -16,11 +16,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm install
 
       # Проверка Markdown файлов в src/md
       - name: Run markdownlint
-        run: npx -y markdownlint-cli2 "src/md/*.md"
+        run: npx -y markdownlint-cli2 "src/md/**/*.md"
 
       - name: Run remark
         run: npx -y remark src/md/*.md --use remark-preset-lint-recommended
