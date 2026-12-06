@@ -1,0 +1,9 @@
+{
+  "name": "docs-languages",
+  "version": "1.0.0",
+  "devDependencies": {
+    "markdownlint-cli": "^0.41.0",
+    "remark-cli": "^12.0.0",
+    "remark-preset-lint-recommended": "^10.0.0"
+  }
+}
